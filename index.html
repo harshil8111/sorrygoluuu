@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #7b7aff, #000000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+}
+
+.container {
+    text-align: center;
+    color: white;
+    z-index: 2;
+    background: linear-gradient(135deg, #040352, #000000);
+    padding: 5%;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(255,255,255,0.2);
+}
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 18px;
+    max-width: 500px;
+    margin: auto;
+}
+
+.buttons {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: #040352;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 600;
+}
+
+button:hover {
+    background: #ff4b5c;
+    color: white;
+    transform: scale(1.05);
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% {transform: translateY(0); opacity: 1;}
+    100% {transform: translateY(-100vh); opacity: 0;}
+}
+
+/* Popup (FIXED) */
+.popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: none;            /* FIX */
+    justify-content: center;
+    align-items: center;
+    z-index:100;
+}
+
+.popup.active {
+    display: flex;            /* FIX */
+}
+
+.popup-content {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    animation: popUp 0.5s ease;
+}
+
+.popup-content h2 {
+    color: #ff4b5c;
+    font-family: 'Dancing Script', cursive;
+    font-size: 35px;
+    font-weight: 900;
+}
+
+.popup-content p {
+    color: black;
+    font-weight: 900;
+}
+
+@keyframes popUp {
+    from { transform: scale(0.6); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>I'm Really Sorry ❤️</h1>
+
+    <p>
+        I know I made mistakes and hurt you.<br>
+        You mean everything to me.<br>
+        Please forgive me and give me a chance to make things right. 💖
+    </p>
+
+    <p>From: <b>Harshil 😢</b><br>To: <b>Goluuuu ❤️</b></p>
+
+    <div class="buttons">
+        <button id="playBtn">▶ Play Music</button>
+        <button id="forgiveBtn">Forgive Me 💕</button>
+    </div>
+</div>
+
+<!-- Popup -->
+<div id="lovePopup" class="popup">
+    <div class="popup-content">
+        <h2>Thank You For Forgiving Me ❤️</h2>
+        <p>I promise to love you better every single day 💕</p>
+    </div>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="sorry.mp3" type="audio/mp3">
+</audio>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const music = document.getElementById("bgMusic");
+    const playBtn = document.getElementById("playBtn");
+    const forgiveBtn = document.getElementById("forgiveBtn");
+    const popup = document.getElementById("lovePopup");
+
+    // Floating hearts
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 300);
+
+    // Play / Pause
+    playBtn.addEventListener("click", function () {
+        if (music.paused) {
+            music.play();
+            playBtn.innerHTML = "⏸ Pause Music";
+        } else {
+            music.pause();
+            playBtn.innerHTML = "▶ Play Music";
+        }
+    });
+
+    // Forgive Button
+    forgiveBtn.addEventListener("click", function () {
+
+        if (music.paused) {
+            music.play();
+            playBtn.innerHTML = "⏸ Pause Music";
+        }
+
+        popup.classList.add("active");
+
+        setTimeout(() => {
+            popup.classList.remove("active");
+        }, 4000);
+
+        const duration = 4 * 1000;
+        const end = Date.now() + duration;
+
+        (function frame() {
+            confetti({
+                particleCount: 8,
+                angle: 60,
+                spread: 90,
+                origin: { x: 0 }
+            });
+            confetti({
+                particleCount: 8,
+                angle: 120,
+                spread: 90,
+                origin: { x: 1 }
+            });
+
+            if (Date.now() < end) {
+                requestAnimationFrame(frame);
+            }
+        })();
+    });
+
+});
+</script>
+
+</body>
+</html>
